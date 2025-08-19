@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرکت راشن هوش ویرا</title>
+<style>
+body {
+margin: 0;
+font-family: Tahoma, sans-serif;
+background: #f5f5f5;
+color: #333;
+}
+header {
+position: relative;
+height: 300px;
+overflow: hidden;
+text-align: center;
+color: white;
+}
+#bg3d {
+position: absolute;
+top: 0; left: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+display: block;
+}
+.header-text {
+position: relative;
+z-index: 1;
+top: 50%;
+transform: translateY(-50%);
+background: rgba(0,0,0,0.4);
+padding: 20px;
+border-radius: 10px;
+}
+nav {
+background: #003047;
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+padding: 10px;
+}
+nav a {
+color: white;
+text-decoration: none;
+margin: 5px 15px;
+font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+section {
+padding: 20px;
+max-width: 900px;
+margin: auto;
+}
+.services {
+display: flex;
+flex-wrap: wrap;
+gap: 20px;
+justify-content: space-around;
+}
+.service-card {
+background: white;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+border-radius: 8px;
+text-align: center;
+flex: 1 1 250px;
+padding: 20px;
+transition: transform 0.3s;
+}
+.service-card:hover { transform: translateY(-5px); }
+.projects {
+display: grid;
+grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+gap: 15px;
+}
+.project {
+background: white;
+border-radius: 6px;
+overflow: hidden;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+transition: transform .3s;
+}
+.project:hover { transform: scale(1.05); }
+.project img { width: 100%; display: block; }
+footer {
+background: #003047;
+padding: 15px;
+color: white;
+text-align: center;
+}
+.contact { text-align: center; }
+</style>
+</head>
+<body>
+<header>
+<canvas id="bg3d"></canvas>
+<div class="header-text">
+<h1>شرکت راشن هوش ویرا</h1>
+<p>نوآوری در داده، هوشمندی در تصمیم</p>
+</div>
+</header>
+<nav>
+<a href="#about">درباره ما</a>
+<a href="#services">خدمات</a>
+<a href="#projects">نمونه‌کارها</a>
+<a href="#contact">تماس با ما</a>
+</nav>
+
+<section id="about">
+<h2>درباره ما</h2>
+<p>
+شرکت راشن هوش ویرا با استفاده از فناوری‌های نوین در حوزه هوش مصنوعی و تحلیل داده، 
+راهکارهایی خلاقانه و عملی برای رشد و توسعه سازمان‌ها ارائه می‌دهد.
+</p>
+</section>
+
+<section id="services">
+<h2>خدمات ما</h2>
+<div class="services">
+<div class="service-card">
+<h3>تحلیل داده</h3>
+<p>استخراج بینش‌های ارزشمند از داده‌های خام و به کارگیری آن‌ها در تصمیم‌گیری</p>
+</div>
+<div class="service-card">
+<h3>مدل‌های هوش مصنوعی</h3>
+<p>طراحی، آموزش و استقرار مدل‌های پیشرفته متناسب با نیاز شما</p>
+</div>
+<div class="service-card">
+<h3>اتوماسیون سازمانی</h3>
+<p>بهینه‌سازی فرآیندها و افزایش بهره‌وری از طریق حذف وظایف تکراری</p>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>نمونه‌کارها</h2>
+<div class="projects">
+<div class="project">
+<img src="https://via.placeholder.com/300x200?text=AI+Finance" alt="">
+<p style="padding:10px;">پروژه هوش مصنوعی مالی</p>
+</div>
+<div class="project">
+<img src="https://via.placeholder.com/300x200?text=Data+Prediction" alt="">
+<p style="padding:10px;">سیستم پیش‌بینی داده</p>
+</div>
+<div class="project">
+<img src="https://via.placeholder.com/300x200?text=Automation" alt="">
+<p style="padding:10px;">اتوماسیون صنعتی</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>تماس با ما</h2>
+<div class="contact">
+<p>ایمیل: info@rashnevira.com</p>
+<p>تلفن: 021-12345678</p>
+<p>آدرس: تهران، خیابان مثال، پلاک 12</p>
+</div>
+</section>
+
+<footer>
+<p>© 2024 شرکت راشن هوش ویرا - کلیه حقوق محفوظ است.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 300, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg3d'), alpha: true });
+renderer.setSize(window.innerWidth, 300);
+
+const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+const material = new THREE.MeshStandardMaterial({ color: 0x00b4d8, metalness: 0.6, roughness: 0.2 });
+const torusKnot = new THREE.Mesh(geometry, material);
+scene.add(torusKnot);
+
+const light = new THREE.PointLight(0xffffff, 1);
+light.position.set(50, 50, 50);
+scene.add(light);
+
+camera.position.z = 40;
+
+function animate() {
+requestAnimationFrame(animate);
+torusKnot.rotation.x += 0.01;
+torusKnot.rotation.y += 0.01;
+renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+camera.aspect = window.innerWidth / 300;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth, 300);
+});
+</script>
+</body>
+</html>
